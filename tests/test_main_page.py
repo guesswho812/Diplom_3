@@ -1,38 +1,43 @@
 import pytest
 import allure
 from pages.main_page import MainPage
-from locators import MainPageLocators
 
 
 class TestMainPage:
+    
     @allure.title("Переход по клику на Конструктор")
     def test_click_constructor(self, driver):
+        page = MainPage(driver)
+        
         with allure.step("Открываем главную страницу"):
-            page = MainPage(driver)
             page.go_to_site()
         
         with allure.step("Кликаем на кнопку Конструктор"):
             page.click_constructor()
         
         with allure.step("Проверяем что остались на главной странице"):
-            assert "stellarburgers" in driver.current_url
-
+            current_url = page.get_current_url()
+            assert "stellarburgers" in current_url
+    
     @allure.title("Переход по клику на Ленту заказов")  
     def test_click_order_feed(self, driver):
+        page = MainPage(driver)
+        
         with allure.step("Открываем главную страницу"):
-            page = MainPage(driver)
             page.go_to_site()
         
         with allure.step("Кликаем на кнопку Лента заказов"):
             page.click_order_feed()
         
         with allure.step("Проверяем переход на страницу ленты заказов"):
-            assert "feed" in driver.current_url
-
+            current_url = page.get_current_url()
+            assert "feed" in current_url
+    
     @allure.title("Открытие модального окна ингредиента")
     def test_ingredient_modal_opens(self, driver):
+        page = MainPage(driver)
+        
         with allure.step("Открываем главную страницу"):
-            page = MainPage(driver)
             page.go_to_site()
         
         with allure.step("Кликаем на ингредиент"):
@@ -40,11 +45,12 @@ class TestMainPage:
         
         with allure.step("Проверяем что модальное окно открылось"):
             assert page.is_ingredient_modal_visible()
-
+    
     @allure.title("Закрытие модального окна ингредиента")
     def test_ingredient_modal_closes(self, driver):
+        page = MainPage(driver)
+        
         with allure.step("Открываем главную страницу"):
-            page = MainPage(driver)
             page.go_to_site()
         
         with allure.step("Открываем модальное окно"):
@@ -56,11 +62,12 @@ class TestMainPage:
         
         with allure.step("Проверяем что модальное окно закрылось"):
             assert page.is_ingredient_modal_closed()
-
+    
     @allure.title("Увеличение счетчика ингредиента")
     def test_ingredient_counter_increases(self, driver):
+        page = MainPage(driver)
+        
         with allure.step("Открываем главную страницу"):
-            page = MainPage(driver)
             page.go_to_site()
         
         with allure.step("Получаем начальное значение счетчика"):
